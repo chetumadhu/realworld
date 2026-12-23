@@ -1,12 +1,23 @@
+
 # RealWorld API Spec
 
-## Running API tests locally
+## Running API Tests Locally
+
+This repository provides API testing resources using Hurl and Bruno to help developers verify API endpoint behavior.
+
+### Prerequisites
+
+- A running backend API.
+- The backend API should be accessible at `http://localhost:3000/api`.
+- Hurl or Bruno installed, depending on the test runner you want to use.
 
 ### With Hurl
 
-To locally run the provided [Hurl](https://hurl.dev) collection against your backend, execute:
+Hurl is the source of truth for the API test suite.
 
-```
+To run the provided Hurl collection against your backend, execute:
+
+```bash
 HOST=http://localhost:3000/api ./run-api-tests-hurl.sh
 ```
 
@@ -14,9 +25,11 @@ For more details, see [`run-api-tests-hurl.sh`](run-api-tests-hurl.sh).
 
 ### With Bruno
 
-A [Bruno](https://www.usebruno.com) collection is also available, automatically generated from the Hurl test suite. To run it:
+A Bruno collection is automatically generated from the Hurl test suite.
 
-```
+To run the Bruno tests, execute:
+
+```bash
 HOST=http://localhost:3000/api ./run-api-tests-bruno.sh
 ```
 
@@ -24,11 +37,21 @@ For more details, see [`run-api-tests-bruno.sh`](run-api-tests-bruno.sh).
 
 You can also open the `bruno/` folder directly in the Bruno app to run and inspect requests interactively.
 
-> **Note:** The Hurl files are the source of truth. The Bruno collection is generated with `make bruno-generate` and kept in sync via CI (`make bruno-check`).
-> ## API Testing
+### Keeping Hurl and Bruno in Sync
 
-This repository includes API testing resources
-to help developers verify endpoint behavior.
+The Hurl files are the source of truth. The Bruno collection is generated using:
 
-Before running tests, review the API specification
-in openapi.yml and check the scripts in the e2e directory.
+```bash
+make bruno-generate
+```
+
+To verify that the generated Bruno collection is in sync with the Hurl test suite, run:
+
+```bash
+make bruno-check
+```
+
+### API Specification
+
+Refer to [`openapi.yml`](openapi.yml) for the API specification and endpoint definitions.
+
