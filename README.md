@@ -25,3 +25,10 @@ For more details, see [`run-api-tests-bruno.sh`](run-api-tests-bruno.sh).
 You can also open the `bruno/` folder directly in the Bruno app to run and inspect requests interactively.
 
 > **Note:** The Hurl files are the source of truth. The Bruno collection is generated with `make bruno-generate` and kept in sync via CI (`make bruno-check`).
+> ## API Testing
+
+This repository includes API testing resources
+to help developers verify endpoint behavior.
+
+Before running tests, review the API specification
+in openapi.yml and check the scripts in the e2e directory.
